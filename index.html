@@ -23,6 +23,15 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}h3{font-siz
 .cards{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .card{border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:150px}
 .card b{display:block;font-size:20px}.card span{color:var(--muted);font-size:12px}
+.progress{margin:0 0 20px;max-width:900px}
+.progress .lbl{display:flex;justify-content:space-between;font-size:13px;margin:0 0 5px}
+.progress .lbl span{color:var(--muted)}
+.track{position:relative;height:22px;border-radius:11px;background:var(--head);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:var(--pct);border-radius:11px;background:linear-gradient(90deg,#2f855a,#38a169);
+animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:center;justify-content:flex-end}
+.fill b{color:#fff;font-size:12px;padding:0 9px;animation:show .4s 1.4s both}
+@keyframes grow{from{width:0}to{width:var(--pct)}}@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fill,.fill b{animation:none}}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:center;vertical-align:middle}
@@ -45,11 +54,11 @@ a{color:var(--accent)}
 @page{size:A3 landscape;margin:8mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .scroll{overflow:visible;border:0}thead th,th.inst,td.inst{position:static}
-main{max-width:none;padding:0}td.c{min-width:0}}
+main{max-width:none;padding:0}td.c{min-width:0}.fill,.fill b{animation:none}}
 </style></head>
 <body><main>
 <h1>SAPHFIRE 2026 data submission status</h1>
-<p class="sub">Updated automatically 01 Dec 2026, 18:12 UTC. Instruments against experiments; hover a cell
+<p class="sub">Updated automatically 12 Dec 2026, 01:48 UTC. Instruments against experiments; hover a cell
 for the files, versions and the instrument status from the campaign log.</p>
 <div class="cards">
 <div class="card"><b>309</b><span>files archived</span></div>
@@ -57,6 +66,10 @@ for the files, versions and the instrument status from the campaign log.</p>
 <div class="card"><b>181 / 291</b><span>instrument-experiments complete</span></div>
 <div class="card"><b>108</b><span>expected but missing</span></div>
 </div>
+<div class="progress"><div class="lbl"><b>Progress to a complete archive</b>
+<span>181 / 291 instrument-experiments complete</span></div>
+<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+<div class="fill" style="--pct:62%"><b>62 %</b></div></div></div>
 <div class="scroll"><table><thead><tr><th class="inst">Instrument</th><th title="Smoldering Fire - Nighttime to Daytime">E01<span class="d">30 Jun+1</span></th><th title="Smoldering Fire - Daytime">E02<span class="d">02 Jul</span></th><th title="Flaming Fire - Daytime">E03<span class="d">03 Jul</span></th><th title="Background Experiment">E04<span class="d">04 Jul</span></th><th title="Wall Losses Experiment">E05<span class="d">05 Jul</span></th><th title="Flaming Fire - Daytime">E06<span class="d">06 Jul</span></th><th title="Biomass Burning - Nighttime">E07<span class="d">07 Jul</span></th><th title="Biogenic + Smoldering Fire + Flaming Fire (next day) - Daytime to Nighttime to Daytime">E08<span class="d">09 Jul+1</span></th><th title="Background Experiment">E09<span class="d">11 Jul</span></th><th title="Furanoid+Phenolic Mix + HC mix (later) - Daytime">E10<span class="d">13 Jul</span></th><th title="Smoldering Fire - Daytime">E11<span class="d">15 Jul</span></th><th title="Isoprene + Flaming Fire + NOx/limonene (next day) - Daytime to Nighttime to Daytime">E12<span class="d">16 Jul+1</span></th><th>Last update</th></tr></thead><tbody><tr><td class="inst">SAPHIR chamber data</td><td class="c done" title="SAPHIR chamber data - E01
 archived: 2026-06-30.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:27:57 UTC)
 archived: 2026-07-01.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:27:58 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="SAPHIR chamber data - E02

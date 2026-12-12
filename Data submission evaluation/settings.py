@@ -60,6 +60,8 @@ SAPHIR_IMPORT_PRODUCTS = (
     "SAPHIR.AIRYX_ICAD_1008.NO_NO2_NOX_CHOCHO.60s",       # NO, NO2, NOx, glyoxal, Airyx ICAD
     "SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s",                # NO2, HONO, Airyx ICAD
     "SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O3_OCS.60s",  # MIRO MGA10 laser
+    "SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s",     # HCHO, Picarro G2307
+    "SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s",     # CO2, CH4, Picarro G2301
 )
 # Photolysis frequencies: one file per j and location on Z: (SAPHIR.SR.jNO2, AMBIENT.SR.jO1D,
 # ...). They are merged into ONE submission-format CSV per day instead of copied.

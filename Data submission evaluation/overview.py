@@ -180,6 +180,15 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}h3{font-siz
 .cards{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .card{border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:150px}
 .card b{display:block;font-size:20px}.card span{color:var(--muted);font-size:12px}
+.progress{margin:0 0 20px;max-width:900px}
+.progress .lbl{display:flex;justify-content:space-between;font-size:13px;margin:0 0 5px}
+.progress .lbl span{color:var(--muted)}
+.track{position:relative;height:22px;border-radius:11px;background:var(--head);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:var(--pct);border-radius:11px;background:linear-gradient(90deg,#2f855a,#38a169);
+animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:center;justify-content:flex-end}
+.fill b{color:#fff;font-size:12px;padding:0 9px;animation:show .4s 1.4s both}
+@keyframes grow{from{width:0}to{width:var(--pct)}}@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fill,.fill b{animation:none}}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:center;vertical-align:middle}
@@ -202,7 +211,7 @@ a{color:var(--accent)}
 @page{size:A3 landscape;margin:8mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .scroll{overflow:visible;border:0}thead th,th.inst,td.inst{position:static}
-main{max-width:none;padding:0}td.c{min-width:0}}
+main{max-width:none;padding:0}td.c{min-width:0}.fill,.fill b{animation:none}}
 """
 
 
@@ -249,6 +258,7 @@ def render(known_verdicts=None, theme: str | None = None, public: bool = False) 
     legend = "".join(f'<span class="{k}">{_e(v)}</span>' for k, v in STATE_TEXT.items() if v)
     legend += f'<span>{FLAG} data gaps / instrument issue</span>'
 
+    pct = round(100 * n_done / n_cells) if n_cells else 0
     theme_attr = f' data-theme="{theme}"' if theme else ""
     robots = '\n<meta name="robots" content="noindex, nofollow">' if public else ""
     folder = ("Campaign folder: the sciebo link and access code are in the submission "
@@ -274,6 +284,10 @@ for the files, versions and the instrument {"status" if public else "notes"} fro
 <div class="card"><b>{n_done} / {n_cells}</b><span>instrument-experiments complete</span></div>
 <div class="card"><b>{n_missing}</b><span>expected but missing</span></div>
 </div>
+<div class="progress"><div class="lbl"><b>Progress to a complete archive</b>
+<span>{n_done} / {n_cells} instrument-experiments complete</span></div>
+<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}">
+<div class="fill" style="--pct:{pct}%"><b>{pct} %</b></div></div></div>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
 <div class="legend">{legend}</div>
 <p class="sub" style="margin-top:8px">"Missing" means the campaign log lists the instrument as running

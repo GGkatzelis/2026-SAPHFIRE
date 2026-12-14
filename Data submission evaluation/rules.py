@@ -86,6 +86,7 @@ STATUS_ROWS: list[tuple[str, str | None, tuple[str, ...]]] = [
 # meeting on 14 Dec 2026.
 EXPECTED_BY: dict[str, str] = {
     "LIF (OH, HO2, RO2)":  "End of January 2027",
+    "kOH":                 "End of January 2027",
     "H3O+ CHARON":         "End of January 2027",
     "Br- WALL-E Orbitrap": "End of January 2027 for most (particle phase finished, gas phase "
                            "in progress); thermograms later",

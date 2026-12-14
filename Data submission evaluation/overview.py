@@ -87,7 +87,8 @@ def _cell(row, exp, arch, pend, sheet_status, public=False):
         if reported:
             sts[d] = (reported[-1][0], sts[d][1])
     flagged = any(st in ("issue", "not running") for ns in team.values() for st, _ in ns)
-    expected_days = {d for d in days if sts[d][0] not in ("not running", "no experiment")}
+    expected_days = {d for d in days if sts[d][0] not in ("not running", "no experiment", "not needed")}
+    not_needed = all(sts[d][0] == "not needed" for d in days)
     expected = exp.is_experiment and bool(expected_days)
     notes = []
     for d in days:
@@ -115,7 +116,7 @@ def _cell(row, exp, arch, pend, sheet_status, public=False):
 
     last = max((r["archived_utc"] for r in arch_rows), default="")
     version = max((int(r["version"]) for r in arch_rows), default=0)
-    text = STATE_TEXT[state]
+    text = "Dark, not needed" if state == "notrun" and not_needed else STATE_TEXT[state]
     sub = ""
     if state in ("done", "partial"):
         sub = dt.datetime.fromisoformat(last).strftime("%d %b") if last else ""

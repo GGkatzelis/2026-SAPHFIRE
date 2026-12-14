@@ -343,7 +343,7 @@ def test_instrument_notes_by_day():
     assert all(st == "" for st, _ in R.instrument_notes("SMPS-WALLE"))   # campaign-wide notes
     for notes in R.INSTRUMENT_NOTES.values():
         for d0, d1, st, _ in notes:
-            assert (d0 is None) == (d1 is None) and st in ("", "running", "issue", "not running")
+            assert (d0 is None) == (d1 is None) and st in ("", "running", "issue", "not running", "not needed")
 
 
 # --- thermograms ------------------------------------------------------------------

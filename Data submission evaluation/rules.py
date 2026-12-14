@@ -98,12 +98,20 @@ EXPECTED_BY: dict[str, str] = {
 
 # Data availability reported by the teams, shown on the PUBLIC status page (write it
 # for everyone, in English). file key -> [(first day, last day, status, note)];
-# days None = a note for the whole campaign; "running" = a plain note. "not running" days are not expected
+# days None = a note for the whole campaign; "running" = a plain note. "not running" and "not needed" (e.g. J-values in the dark) days are not expected
 # (the cell shows "Not running" instead of "Missing"); "issue" days flag the cell.
 # These override the experiments workbook for the days they cover. Times in UTC,
 # checked against the submitted files.
 _D = dt.date
 INSTRUMENT_NOTES: dict[str, list[tuple[dt.date | None, dt.date | None, str, str]]] = {
+    "JVALUES": [    # roof closed for the whole day (SAPHIR roof signal); "not needed" = not expected
+        (_D(2026, 6, 30), _D(2026, 6, 30), "not needed",
+         "Dark experiment: the roof stayed closed all day, so no J-values are needed."),
+        (_D(2026, 7, 5), _D(2026, 7, 5), "not needed",
+         "Dark experiment: the roof stayed closed all day, so no J-values are needed."),
+        (_D(2026, 7, 7), _D(2026, 7, 7), "not needed",
+         "Dark experiment: the roof stayed closed all day, so no J-values are needed."),
+    ],
     "TOC": [        # reported at the first data meeting, 14 Dec 2026
         (_D(2026, 6, 30), _D(2026, 7, 1), "not running", "The instrument was not running: no data."),
         (_D(2026, 7, 11), _D(2026, 7, 11), "not running", "The instrument was not running: no data."),

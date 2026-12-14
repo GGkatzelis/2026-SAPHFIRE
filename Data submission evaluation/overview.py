@@ -175,7 +175,7 @@ CSS = """
 --notrun-fg:#5d6670;--accent:#8ab4e0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
-main{max-width:1500px;margin:0 auto;padding:24px 16px 48px}
+main{max-width:1840px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}h3{font-size:14px;margin:14px 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}
 .cards{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
@@ -194,16 +194,16 @@ animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:cente
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:center;vertical-align:middle}
 thead th{background:var(--head);font-size:12px;font-weight:600;position:sticky;top:0}
-th.inst,td.inst{text-align:left;position:sticky;left:0;background:var(--bg);white-space:nowrap;z-index:1}
+th.inst,td.inst{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1;min-width:150px;max-width:200px}
 thead th.inst{background:var(--head);z-index:2}
 th .d{display:block;color:var(--muted);font-weight:400;font-size:11px}
-td.c{font-size:12px;min-width:84px;line-height:1.2}
+td.c{font-size:12px;min-width:72px;line-height:1.2}
 td.c small{display:block;font-size:10.5px;opacity:.85}
 .done{background:var(--done);color:var(--done-fg)}.partial{background:var(--partial);color:var(--partial-fg)}
 .review{background:var(--review);color:var(--review-fg)}.rejected{background:var(--rejected);color:var(--rejected-fg)}
 .missing{background:var(--missing);color:var(--missing-fg)}.notrun{background:var(--notrun);color:var(--notrun-fg)}
 .last{color:var(--muted);font-size:12px;white-space:nowrap}
-td.due{font-size:12px;text-align:left;min-width:170px;line-height:1.25}
+td.due{font-size:12px;text-align:left;min-width:215px;line-height:1.25}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:12px}
 .legend span{padding:2px 8px;border-radius:3px;border:1px solid var(--line)}
 ul.files{margin:0;padding-left:18px}ul.files li{margin:2px 0}
@@ -230,7 +230,7 @@ def render(known_verdicts=None, theme: str | None = None, public: bool = False) 
     head = '<th class="inst">Instrument</th>' + "".join(
         f'<th title="{_e(e.title)}">{_e(e.label)}'
         f'<span class="d">{e.start:%d %b}{"+" + str(len(e.days) - 1) if len(e.days) > 1 else ""}</span></th>'
-        for e in exps) + '<th>Last update</th><th>Expected by</th>'
+        for e in exps) + '<th>Last update (UTC)</th><th>Expected by</th>'
 
     body, n_cells, n_done, n_missing = [], 0, 0, 0
     for row in rows:
@@ -244,7 +244,7 @@ def render(known_verdicts=None, theme: str | None = None, public: bool = False) 
                 n_missing += state == "missing"
             cells.append(f'<td class="c {state}" title="{_e(tip)}">{_e(text)}'
                          + (f"<small>{_e(sub)}</small>" if sub else "") + "</td>")
-        last_txt = (dt.datetime.fromisoformat(last_row).strftime("%d %b %Y %H:%M") + " UTC"
+        last_txt = (dt.datetime.fromisoformat(last_row).strftime("%d %b %Y, %H:%M")
                     if last_row else "-")
         body.append(f'<tr><td class="inst">{_e(row[0])}</td>{"".join(cells)}'
                     f'<td class="last">{_e(last_txt)}</td>'

@@ -17,7 +17,7 @@
 --notrun-fg:#5d6670;--accent:#8ab4e0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
-main{max-width:1500px;margin:0 auto;padding:24px 16px 48px}
+main{max-width:1840px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}h3{font-size:14px;margin:14px 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}
 .cards{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
@@ -36,16 +36,16 @@ animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:cente
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:center;vertical-align:middle}
 thead th{background:var(--head);font-size:12px;font-weight:600;position:sticky;top:0}
-th.inst,td.inst{text-align:left;position:sticky;left:0;background:var(--bg);white-space:nowrap;z-index:1}
+th.inst,td.inst{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1;min-width:150px;max-width:200px}
 thead th.inst{background:var(--head);z-index:2}
 th .d{display:block;color:var(--muted);font-weight:400;font-size:11px}
-td.c{font-size:12px;min-width:84px;line-height:1.2}
+td.c{font-size:12px;min-width:72px;line-height:1.2}
 td.c small{display:block;font-size:10.5px;opacity:.85}
 .done{background:var(--done);color:var(--done-fg)}.partial{background:var(--partial);color:var(--partial-fg)}
 .review{background:var(--review);color:var(--review-fg)}.rejected{background:var(--rejected);color:var(--rejected-fg)}
 .missing{background:var(--missing);color:var(--missing-fg)}.notrun{background:var(--notrun);color:var(--notrun-fg)}
 .last{color:var(--muted);font-size:12px;white-space:nowrap}
-td.due{font-size:12px;text-align:left;min-width:170px;line-height:1.25}
+td.due{font-size:12px;text-align:left;min-width:215px;line-height:1.25}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:12px}
 .legend span{padding:2px 8px;border-radius:3px;border:1px solid var(--line)}
 ul.files{margin:0;padding-left:18px}ul.files li{margin:2px 0}
@@ -59,7 +59,7 @@ main{max-width:none;padding:0}td.c{min-width:0}.fill,.fill b{animation:none}}
 </style></head>
 <body><main>
 <h1>SAPHFIRE 2026 data submission status</h1>
-<p class="sub">Updated automatically 14 Dec 2026, 10:46 UTC. Instruments against experiments; hover a cell
+<p class="sub">Updated automatically 14 Dec 2026, 10:49 UTC. Instruments against experiments; hover a cell
 for the files, versions and the instrument status from the campaign log.</p>
 <div class="cards">
 <div class="card"><b>309</b><span>files archived</span></div>
@@ -71,7 +71,7 @@ for the files, versions and the instrument status from the campaign log.</p>
 <span>183 / 297 instrument-experiments complete</span></div>
 <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
 <div class="fill" style="--pct:62%"><b>62 %</b></div></div></div>
-<div class="scroll"><table><thead><tr><th class="inst">Instrument</th><th title="Smoldering Fire - Nighttime to Daytime">E01<span class="d">30 Jun+1</span></th><th title="Smoldering Fire - Daytime">E02<span class="d">02 Jul</span></th><th title="Flaming Fire - Daytime">E03<span class="d">03 Jul</span></th><th title="Background Experiment">E04<span class="d">04 Jul</span></th><th title="Wall Losses Experiment">E05<span class="d">05 Jul</span></th><th title="Flaming Fire - Daytime">E06<span class="d">06 Jul</span></th><th title="Biomass Burning - Nighttime">E07<span class="d">07 Jul</span></th><th title="Biogenic + Smoldering Fire + Flaming Fire (next day) - Daytime to Nighttime to Daytime">E08<span class="d">09 Jul+1</span></th><th title="Background Experiment">E09<span class="d">11 Jul</span></th><th title="Furanoid+Phenolic Mix + HC mix (later) - Daytime">E10<span class="d">13 Jul</span></th><th title="Smoldering Fire - Daytime">E11<span class="d">15 Jul</span></th><th title="Isoprene + Flaming Fire + NOx/limonene (next day) - Daytime to Nighttime to Daytime">E12<span class="d">16 Jul+1</span></th><th>Last update</th><th>Expected by</th></tr></thead><tbody><tr><td class="inst">SAPHIR chamber data</td><td class="c done" title="SAPHIR chamber data - E01
+<div class="scroll"><table><thead><tr><th class="inst">Instrument</th><th title="Smoldering Fire - Nighttime to Daytime">E01<span class="d">30 Jun+1</span></th><th title="Smoldering Fire - Daytime">E02<span class="d">02 Jul</span></th><th title="Flaming Fire - Daytime">E03<span class="d">03 Jul</span></th><th title="Background Experiment">E04<span class="d">04 Jul</span></th><th title="Wall Losses Experiment">E05<span class="d">05 Jul</span></th><th title="Flaming Fire - Daytime">E06<span class="d">06 Jul</span></th><th title="Biomass Burning - Nighttime">E07<span class="d">07 Jul</span></th><th title="Biogenic + Smoldering Fire + Flaming Fire (next day) - Daytime to Nighttime to Daytime">E08<span class="d">09 Jul+1</span></th><th title="Background Experiment">E09<span class="d">11 Jul</span></th><th title="Furanoid+Phenolic Mix + HC mix (later) - Daytime">E10<span class="d">13 Jul</span></th><th title="Smoldering Fire - Daytime">E11<span class="d">15 Jul</span></th><th title="Isoprene + Flaming Fire + NOx/limonene (next day) - Daytime to Nighttime to Daytime">E12<span class="d">16 Jul+1</span></th><th>Last update (UTC)</th><th>Expected by</th></tr></thead><tbody><tr><td class="inst">SAPHIR chamber data</td><td class="c done" title="SAPHIR chamber data - E01
 archived: 2026-06-30.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:27:57 UTC)
 archived: 2026-07-01.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:27:58 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="SAPHIR chamber data - E02
 archived: 2026-07-02.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:27:58 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="SAPHIR chamber data - E03
@@ -86,7 +86,7 @@ archived: 2026-07-11.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:02 UTC)"
 archived: 2026-07-13.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:03 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="SAPHIR chamber data - E11
 archived: 2026-07-15.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:03 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="SAPHIR chamber data - E12
 archived: 2026-07-16.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:03 UTC)
-archived: 2026-07-17.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:04 UTC)">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026 13:28 UTC</td><td class="due"></td></tr><tr><td class="inst">Meteorology</td><td class="c done" title="Meteorology - E01
+archived: 2026-07-17.SAPHIR.collected.all_param.nc v1 (2026-10-03 13:28:04 UTC)">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026, 13:28</td><td class="due"></td></tr><tr><td class="inst">Meteorology</td><td class="c done" title="Meteorology - E01
 archived: 2026-06-30.ASS_METEO.all_param.nc v1 (2026-10-03 13:27:57 UTC)
 archived: 2026-07-01.ASS_METEO.all_param.nc v1 (2026-10-03 13:27:57 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="Meteorology - E02
 archived: 2026-07-02.ASS_METEO.all_param.nc v1 (2026-10-03 13:27:58 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="Meteorology - E03
@@ -100,7 +100,7 @@ archived: 2026-07-11.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:02 UTC)">Archiv
 archived: 2026-07-13.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:02 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="Meteorology - E11
 archived: 2026-07-15.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:03 UTC)">Archived<small>03 Oct</small></td><td class="c done" title="Meteorology - E12
 archived: 2026-07-16.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:03 UTC)
-archived: 2026-07-17.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:04 UTC)">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026 13:28 UTC</td><td class="due"></td></tr><tr><td class="inst">J-values</td><td class="c done" title="J-values - E01
+archived: 2026-07-17.ASS_METEO.all_param.nc v1 (2026-10-03 13:28:04 UTC)">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026, 13:28</td><td class="due"></td></tr><tr><td class="inst">J-values</td><td class="c done" title="J-values - E01
 archived: 2026-07-01.JVALUES.FZJ.csv v1 (2026-10-03 13:27:57 UTC)
 30 Jun: not needed (Dark experiment: the roof stayed closed all day, so no J-values are needed.)
 01 Jul: running">Archived<small>03 Oct</small></td><td class="c done" title="J-values - E02
@@ -127,7 +127,7 @@ archived: 2026-07-15.JVALUES.FZJ.csv v1 (2026-10-03 13:28:03 UTC)
 archived: 2026-07-16.JVALUES.FZJ.csv v1 (2026-10-03 13:28:03 UTC)
 archived: 2026-07-17.JVALUES.FZJ.csv v1 (2026-10-03 13:28:04 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026 13:28 UTC</td><td class="due"></td></tr><tr><td class="inst">LIF (OH, HO2, RO2)</td><td class="c done" title="LIF (OH, HO2, RO2) - E01
+17 Jul: running">Archived<small>03 Oct</small></td><td class="last">03 Oct 2026, 13:28</td><td class="due"></td></tr><tr><td class="inst">LIF (OH, HO2, RO2)</td><td class="c done" title="LIF (OH, HO2, RO2) - E01
 archived: 2026-06-30.SAPHIR.LIF.ROx.nc v1 (2026-10-03 13:27:57 UTC)
 archived: 2026-07-01.SAPHIR.LIF.ROx.nc v1 (2026-10-03 13:27:58 UTC)
 30 Jun: running
@@ -147,7 +147,7 @@ archived: 2026-07-04.SAPHIR.LIF.ROx.nc v1 (2026-10-03 13:27:59 UTC)
 13 Jul: running">Missing</td><td class="c missing" title="LIF (OH, HO2, RO2) - E11
 15 Jul: running">Missing</td><td class="c missing" title="LIF (OH, HO2, RO2) - E12
 16 Jul: running
-17 Jul: running">Missing</td><td class="last">03 Oct 2026 13:27 UTC</td><td class="due">End of January 2027</td></tr><tr><td class="inst">kOH</td><td class="c done" title="kOH - E01
+17 Jul: running">Missing</td><td class="last">03 Oct 2026, 13:27</td><td class="due">End of January 2027</td></tr><tr><td class="inst">kOH</td><td class="c done" title="kOH - E01
 archived: 2026-06-30.SAPHIR.LP_LIF.kOH.nc v1 (2026-10-03 13:27:57 UTC)
 archived: 2026-07-01.SAPHIR.LP_LIF.kOH.nc v1 (2026-10-03 13:27:58 UTC)
 30 Jun: running
@@ -168,7 +168,7 @@ archived: 2026-07-05.SAPHIR.LP_LIF.kOH.nc v1 (2026-10-03 13:28:00 UTC)
 13 Jul: issue">Missing</td><td class="c missing" title="kOH - E11
 15 Jul: running">Missing</td><td class="c missing" title="kOH - E12
 16 Jul: running
-17 Jul: running">Missing</td><td class="last">03 Oct 2026 13:28 UTC</td><td class="due">End of January 2027</td></tr><tr><td class="inst">O3, NO, NO2</td><td class="c done" title="O3, NO, NO2 - E01
+17 Jul: running">Missing</td><td class="last">03 Oct 2026, 13:28</td><td class="due">End of January 2027</td></tr><tr><td class="inst">O3, NO, NO2</td><td class="c done" title="O3, NO, NO2 - E01
 archived: 2026-06-30.SAPHIR.2BTECH_211_1014.O3.60s.nc v1 (2026-11-25 11:38:13 UTC)
 archived: 2026-06-30.SAPHIR.ECOPYHSICS_CLD780TR_78515.NO_NO2_NOX.60s.nc v1 (2026-11-25 11:38:13 UTC)
 archived: 2026-06-30.SAPHIR.AIRYX_ICAD_1008.NO_NO2_NOX_CHOCHO.60s.nc v1 (2026-11-25 11:38:13 UTC)
@@ -221,7 +221,7 @@ archived: 2026-07-16.SAPHIR.AIRYX_ICAD_1008.NO_NO2_NOX_CHOCHO.60s.nc v1 (2026-11
 archived: 2026-07-17.SAPHIR.ECOPYHSICS_CLD780TR_78515.NO_NO2_NOX.60s.nc v1 (2026-11-18 11:18:29 UTC)
 archived: 2026-07-17.SAPHIR.AIRYX_ICAD_1008.NO_NO2_NOX_CHOCHO.60s.nc v1 (2026-11-18 11:18:29 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>18 Nov</small></td><td class="last">25 Nov 2026 11:38 UTC</td><td class="due"></td></tr><tr><td class="inst">HCHO (Picarro)</td><td class="c done" title="HCHO (Picarro) - E01
+17 Jul: running">Archived<small>18 Nov</small></td><td class="last">25 Nov 2026, 11:38</td><td class="due"></td></tr><tr><td class="inst">HCHO (Picarro)</td><td class="c done" title="HCHO (Picarro) - E01
 archived: 2026-06-30.SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s.nc v1 (2026-11-25 12:00:01 UTC)
 archived: 2026-07-01.SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s.nc v1 (2026-12-01 12:22:53 UTC)
 30 Jun: running
@@ -251,7 +251,7 @@ archived: 2026-07-15.SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s.nc v1 (2026-
 archived: 2026-07-16.SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s.nc v1 (2026-12-01 12:22:54 UTC)
 archived: 2026-07-17.SAPHIR.PICARRO_G2307_LBDS2107.HCHO_CH4_H2O.60s.nc v1 (2026-12-01 12:22:54 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>01 Dec</small></td><td class="last">01 Dec 2026 12:22 UTC</td><td class="due"></td></tr><tr><td class="inst">CO2, CH4 (Picarro)</td><td class="c done" title="CO2, CH4 (Picarro) - E01
+17 Jul: running">Archived<small>01 Dec</small></td><td class="last">01 Dec 2026, 12:22</td><td class="due"></td></tr><tr><td class="inst">CO2, CH4 (Picarro)</td><td class="c done" title="CO2, CH4 (Picarro) - E01
 archived: 2026-06-30.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:01 UTC)
 archived: 2026-07-01.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:02 UTC)">Archived<small>25 Nov</small></td><td class="c done" title="CO2, CH4 (Picarro) - E02
 archived: 2026-07-02.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:02 UTC)">Archived<small>25 Nov</small></td><td class="c done" title="CO2, CH4 (Picarro) - E03
@@ -266,7 +266,7 @@ archived: 2026-07-11.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-
 archived: 2026-07-13.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:03 UTC)">Archived<small>25 Nov</small></td><td class="c done" title="CO2, CH4 (Picarro) - E11
 archived: 2026-07-15.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:03 UTC)">Archived<small>25 Nov</small></td><td class="c done" title="CO2, CH4 (Picarro) - E12
 archived: 2026-07-16.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:04 UTC)
-archived: 2026-07-17.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:04 UTC)">Archived<small>25 Nov</small></td><td class="last">25 Nov 2026 12:00 UTC</td><td class="due"></td></tr><tr><td class="inst">HONO</td><td class="c done" title="HONO - E01
+archived: 2026-07-17.SAPHIR.PICARRO_G2301_CFADS2561.CO2_CH4_H2O.60s.nc v1 (2026-11-25 12:00:04 UTC)">Archived<small>25 Nov</small></td><td class="last">25 Nov 2026, 12:00</td><td class="due"></td></tr><tr><td class="inst">HONO</td><td class="c done" title="HONO - E01
 archived: 2026-06-30.SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s.nc v1 (2026-11-25 11:38:13 UTC)
 archived: 2026-07-01.SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s.nc v2 (2026-11-25 11:38:13 UTC)
 30 Jun: running
@@ -296,7 +296,7 @@ archived: 2026-07-15.SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s.nc v2 (2026-11-25 11:38
 archived: 2026-07-16.SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s.nc v2 (2026-11-25 11:38:15 UTC)
 archived: 2026-07-17.SAPHIR.AIRYX_ICAD_1062.NO2_HONO.60s.nc v2 (2026-11-25 11:38:15 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>25 Nov · v2</small></td><td class="last">25 Nov 2026 11:38 UTC</td><td class="due"></td></tr><tr><td class="inst">NH3</td><td class="c done" title="NH3 - E01
+17 Jul: running">Archived<small>25 Nov · v2</small></td><td class="last">25 Nov 2026, 11:38</td><td class="due"></td></tr><tr><td class="inst">NH3</td><td class="c done" title="NH3 - E01
 archived: 2026-06-30.SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O3_OCS.60s.nc v1 (2026-11-25 11:38:13 UTC)
 archived: 2026-07-01.SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O3_OCS.60s.nc v1 (2026-11-18 11:18:23 UTC)
 30 Jun: running
@@ -326,7 +326,7 @@ archived: 2026-07-15.SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O
 archived: 2026-07-16.SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O3_OCS.60s.nc v1 (2026-11-18 11:18:29 UTC)
 archived: 2026-07-17.SAPHIR.MIRO_MGA10_0017.CH4_NH3_H2O_CO_NO_CO2_N2O_NO2_HONO_O3_OCS.60s.nc v1 (2026-11-18 11:18:30 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>18 Nov</small></td><td class="last">25 Nov 2026 11:38 UTC</td><td class="due"></td></tr><tr><td class="inst">TOC</td><td class="c notrun" title="TOC - E01
+17 Jul: running">Archived<small>18 Nov</small></td><td class="last">25 Nov 2026, 11:38</td><td class="due"></td></tr><tr><td class="inst">TOC</td><td class="c notrun" title="TOC - E01
 30 Jun: not running (The instrument was not running: no data.)
 01 Jul: not running (The instrument was not running: no data.)">Not running</td><td class="c done" title="TOC - E02
 archived: 2026-07-02.TOC.FZJ.nc v1 (2026-11-18 10:30:26 UTC)
@@ -352,7 +352,7 @@ archived: 2026-07-15.TOC.FZJ.nc v1 (2026-11-18 10:31:11 UTC)
 15 Jul: running">Archived<small>18 Nov</small></td><td class="c done" title="TOC - E12
 archived: 2026-07-16.TOC.FZJ.nc v1 (2026-11-18 10:31:11 UTC)
 16 Jul: running
-17 Jul: not running (The instrument was not running: no data.)">Archived ⚠<small>18 Nov</small></td><td class="last">18 Nov 2026 10:31 UTC</td><td class="due"></td></tr><tr><td class="inst">PTR-ToF-MS</td><td class="c done" title="PTR-ToF-MS - E01
+17 Jul: not running (The instrument was not running: no data.)">Archived ⚠<small>18 Nov</small></td><td class="last">18 Nov 2026, 10:31</td><td class="due"></td></tr><tr><td class="inst">PTR-ToF-MS</td><td class="c done" title="PTR-ToF-MS - E01
 archived: 2026-06-30.PTRMS.FZJ.csv v2 (2026-10-07 09:52:32 UTC)
 archived: 2026-07-01.PTRMS.FZJ.csv v1 (2026-10-07 09:52:32 UTC)
 submitted: 2026-06-30.PTRMS.FZJ.csv (needs confirmation)
@@ -395,7 +395,7 @@ archived: 2026-07-17.PTRMS.FZJ.csv v1 (2026-10-07 09:52:33 UTC)
 submitted: 2026-07-16.PTRMS.FZJ.csv (needs confirmation)
 submitted: 2026-07-17.PTRMS.FZJ.csv (needs confirmation)
 16 Jul: running
-17 Jul: running">Archived<small>07 Oct · update in review</small></td><td class="last">04 Nov 2026 08:20 UTC</td><td class="due"></td></tr><tr><td class="inst">H3O+ CHARON</td><td class="c missing" title="H3O+ CHARON - E01
+17 Jul: running">Archived<small>07 Oct · update in review</small></td><td class="last">04 Nov 2026, 08:20</td><td class="due"></td></tr><tr><td class="inst">H3O+ CHARON</td><td class="c missing" title="H3O+ CHARON - E01
 30 Jun: running
 01 Jul: running">Missing</td><td class="c missing" title="H3O+ CHARON - E02
 02 Jul: running">Missing</td><td class="c missing" title="H3O+ CHARON - E03
@@ -500,7 +500,7 @@ archived: 2026-07-15.SMPS-AMS.PATRAS.h5 v1 (2026-10-15 07:56:38 UTC)
 archived: 2026-07-16.SMPS-AMS.PATRAS.h5 v1 (2026-10-15 07:56:38 UTC)
 archived: 2026-07-17.SMPS-AMS.PATRAS.h5 v1 (2026-10-15 07:56:39 UTC)
 16 Jul: running
-17 Jul: issue (No data from 07:28 to 08:42 UTC.)">Archived ⚠<small>15 Oct</small></td><td class="last">15 Oct 2026 07:56 UTC</td><td class="due"></td></tr><tr><td class="inst">SMPS (VOC container)</td><td class="c done" title="SMPS (VOC container) - E01
+17 Jul: issue (No data from 07:28 to 08:42 UTC.)">Archived ⚠<small>15 Oct</small></td><td class="last">15 Oct 2026, 07:56</td><td class="due"></td></tr><tr><td class="inst">SMPS (VOC container)</td><td class="c done" title="SMPS (VOC container) - E01
 archived: 2026-06-30.SMPS-WALLE.PATRAS.h5 v1 (2026-10-16 16:02:37 UTC)
 archived: 2026-07-01.SMPS-WALLE.PATRAS.h5 v1 (2026-10-16 16:02:38 UTC)
 30 Jun: running
@@ -524,7 +524,7 @@ archived: 2026-07-09.SMPS-WALLE.PATRAS.h5 v1 (2026-10-16 16:05:24 UTC)
 13 Jul: not running (Instrument failed: no data until the end of the campaign.)">Not running</td><td class="c notrun" title="SMPS (VOC container) - E11
 15 Jul: not running (Instrument failed: no data until the end of the campaign.)">Not running</td><td class="c notrun" title="SMPS (VOC container) - E12
 16 Jul: not running (Instrument failed: no data until the end of the campaign.)
-17 Jul: not running (Instrument failed: no data until the end of the campaign.)">Not running</td><td class="last">16 Oct 2026 16:05 UTC</td><td class="due"></td></tr><tr><td class="inst">CPC (VOC container)</td><td class="c done" title="CPC (VOC container) - E01
+17 Jul: not running (Instrument failed: no data until the end of the campaign.)">Not running</td><td class="last">16 Oct 2026, 16:05</td><td class="due"></td></tr><tr><td class="inst">CPC (VOC container)</td><td class="c done" title="CPC (VOC container) - E01
 archived: 2026-06-30.CPC-WALLE.PATRAS.csv v1 (2026-10-22 10:26:15 UTC)
 archived: 2026-07-01.CPC-WALLE.PATRAS.csv v1 (2026-10-22 10:26:15 UTC)
 30 Jun: running
@@ -554,7 +554,7 @@ archived: 2026-07-15.CPC-WALLE.PATRAS.csv v1 (2026-10-22 10:26:17 UTC)
 archived: 2026-07-16.CPC-WALLE.PATRAS.csv v1 (2026-10-22 10:26:17 UTC)
 archived: 2026-07-17.CPC-WALLE.PATRAS.csv v1 (2026-10-22 10:26:17 UTC)
 16 Jul: issue
-17 Jul: issue">Archived<small>22 Oct</small></td><td class="last">22 Oct 2026 10:26 UTC</td><td class="due"></td></tr><tr><td class="inst">AMS</td><td class="c done" title="AMS - E01
+17 Jul: issue">Archived<small>22 Oct</small></td><td class="last">22 Oct 2026, 10:26</td><td class="due"></td></tr><tr><td class="inst">AMS</td><td class="c done" title="AMS - E01
 archived: 2026-06-30.AMS.PATRAS.csv v1 (2026-11-04 09:50:50 UTC)
 archived: 2026-07-01.AMS.PATRAS.csv v1 (2026-11-02 06:12:06 UTC)
 30 Jun: issue (Until 1 July 09:14 UTC: 180 s runs, alternating between chamber air and the thermodenuder; 60 s runs afterwards. 17:20 to 19:31 UTC (run end times): the thermodenuder valves switched out of sync with the AMS, so runs mix chamber and thermodenuder air. Do not use these data.)
@@ -577,7 +577,7 @@ archived: 2026-07-10.AMS.PATRAS.csv v1 (2026-12-01 18:08:57 UTC)
 13 Jul: running">Missing</td><td class="c missing" title="AMS - E11
 15 Jul: running">Missing</td><td class="c missing" title="AMS - E12
 16 Jul: running
-17 Jul: running">Missing</td><td class="last">01 Dec 2026 18:12 UTC</td><td class="due"></td></tr><tr><td class="inst">AMS thermograms</td><td class="c done" title="AMS thermograms - E01
+17 Jul: running">Missing</td><td class="last">01 Dec 2026, 18:12</td><td class="due"></td></tr><tr><td class="inst">AMS thermograms</td><td class="c done" title="AMS thermograms - E01
 archived: 2026-06-30.AMS-THERMOGRAM.PATRAS.csv v1 (2026-11-02 06:12:06 UTC)
 archived: 2026-07-01.AMS-THERMOGRAM.PATRAS.csv v1 (2026-11-02 06:12:06 UTC)
 30 Jun: running (Until 1 July 09:14 UTC each point is a single 3-minute thermodenuder run (no averaging, no standard deviation); afterwards the valves switched every 6 minutes.)
@@ -600,7 +600,7 @@ archived: 2026-07-10.AMS-THERMOGRAM.PATRAS.csv v1 (2026-12-01 18:08:57 UTC)
 13 Jul: running">Missing</td><td class="c missing" title="AMS thermograms - E11
 15 Jul: running">Missing</td><td class="c missing" title="AMS thermograms - E12
 16 Jul: running
-17 Jul: running">Missing</td><td class="last">01 Dec 2026 18:08 UTC</td><td class="due"></td></tr><tr><td class="inst">AMS mass spectra</td><td class="c done" title="AMS mass spectra - E01
+17 Jul: running">Missing</td><td class="last">01 Dec 2026, 18:08</td><td class="due"></td></tr><tr><td class="inst">AMS mass spectra</td><td class="c done" title="AMS mass spectra - E01
 archived: 2026-06-30.AMS-SPECTRA.PATRAS.csv v1 (2026-10-27 15:52:10 UTC)
 archived: 2026-07-01.AMS-SPECTRA.PATRAS.csv v1 (2026-10-27 15:52:10 UTC)
 30 Jun: running
@@ -623,7 +623,7 @@ archived: 2026-07-10.AMS-SPECTRA.PATRAS.csv v1 (2026-12-01 18:08:57 UTC)
 13 Jul: running">Missing</td><td class="c missing" title="AMS mass spectra - E11
 15 Jul: running">Missing</td><td class="c missing" title="AMS mass spectra - E12
 16 Jul: running
-17 Jul: running">Missing</td><td class="last">01 Dec 2026 18:08 UTC</td><td class="due"></td></tr><tr><td class="inst">Aethalometer</td><td class="c done" title="Aethalometer - E01
+17 Jul: running">Missing</td><td class="last">01 Dec 2026, 18:08</td><td class="due"></td></tr><tr><td class="inst">Aethalometer</td><td class="c done" title="Aethalometer - E01
 archived: 2026-06-30.AETHALOMETER.PATRAS.csv v1 (2026-10-08 14:49:52 UTC)
 archived: 2026-07-01.AETHALOMETER.PATRAS.csv v1 (2026-10-09 08:13:39 UTC)
 30 Jun: running
@@ -653,7 +653,7 @@ archived: 2026-07-15.AETHALOMETER.PATRAS.csv v1 (2026-10-09 08:34:30 UTC)
 archived: 2026-07-16.AETHALOMETER.PATRAS.csv v1 (2026-10-09 08:35:52 UTC)
 archived: 2026-07-17.AETHALOMETER.PATRAS.csv v1 (2026-10-14 09:26:46 UTC)
 16 Jul: running
-17 Jul: running">Archived<small>14 Oct</small></td><td class="last">17 Oct 2026 10:59 UTC</td><td class="due"></td></tr><tr><td class="inst">EESI</td><td class="c missing" title="EESI - E01
+17 Jul: running">Archived<small>14 Oct</small></td><td class="last">17 Oct 2026, 10:59</td><td class="due"></td></tr><tr><td class="inst">EESI</td><td class="c missing" title="EESI - E01
 30 Jun: running
 01 Jul: running">Missing</td><td class="c missing" title="EESI - E02
 02 Jul: running">Missing</td><td class="c missing" title="EESI - E03

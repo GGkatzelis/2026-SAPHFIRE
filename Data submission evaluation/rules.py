@@ -81,6 +81,20 @@ STATUS_ROWS: list[tuple[str, str | None, tuple[str, ...]]] = [
     ("Filter sampling",           "Filter sampling",     ("FILTERS",)),
 ]
 
+# When the teams expect to submit what is still missing, shown on the PUBLIC status page
+# in the column "Expected by". Status row label -> text. Agreed at the first data
+# meeting on 14 Dec 2026.
+EXPECTED_BY: dict[str, str] = {
+    "LIF (OH, HO2, RO2)":  "End of January 2027",
+    "H3O+ CHARON":         "End of January 2027",
+    "Br- WALL-E Orbitrap": "End of January 2027 for most (particle phase finished, gas phase "
+                           "in progress); thermograms later",
+    "Filter sampling":     "End of January 2027",
+    "Uronium Orbitrap":    "To be agreed with the team, likely later in 2027",
+    "NO3- CIMS":           "To be agreed with the team, likely later in 2027",
+    "EESI":                "To be agreed with the team, likely later in 2027",
+}
+
 # Data availability reported by the teams, shown on the PUBLIC status page (write it
 # for everyone, in English). file key -> [(first day, last day, status, note)];
 # days None = a note for the whole campaign; "running" = a plain note. "not running" days are not expected
@@ -89,6 +103,11 @@ STATUS_ROWS: list[tuple[str, str | None, tuple[str, ...]]] = [
 # checked against the submitted files.
 _D = dt.date
 INSTRUMENT_NOTES: dict[str, list[tuple[dt.date | None, dt.date | None, str, str]]] = {
+    "TOC": [        # reported at the first data meeting, 14 Dec 2026
+        (_D(2026, 6, 30), _D(2026, 7, 1), "not running", "The instrument was not running: no data."),
+        (_D(2026, 7, 11), _D(2026, 7, 11), "not running", "The instrument was not running: no data."),
+        (_D(2026, 7, 17), _D(2026, 7, 17), "not running", "The instrument was not running: no data."),
+    ],
     "PTRMS": [
         (_D(2026, 7, 4), _D(2026, 7, 4), "not running",
          "Flow and pressure problems (a clogged inlet capillary was back-flushed); data only "

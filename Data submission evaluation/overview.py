@@ -202,6 +202,7 @@ td.c small{display:block;font-size:10.5px;opacity:.85}
 .review{background:var(--review);color:var(--review-fg)}.rejected{background:var(--rejected);color:var(--rejected-fg)}
 .missing{background:var(--missing);color:var(--missing-fg)}.notrun{background:var(--notrun);color:var(--notrun-fg)}
 .last{color:var(--muted);font-size:12px;white-space:nowrap}
+td.due{font-size:12px;text-align:left;min-width:170px;line-height:1.25}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:12px}
 .legend span{padding:2px 8px;border-radius:3px;border:1px solid var(--line)}
 ul.files{margin:0;padding-left:18px}ul.files li{margin:2px 0}
@@ -228,7 +229,7 @@ def render(known_verdicts=None, theme: str | None = None, public: bool = False) 
     head = '<th class="inst">Instrument</th>' + "".join(
         f'<th title="{_e(e.title)}">{_e(e.label)}'
         f'<span class="d">{e.start:%d %b}{"+" + str(len(e.days) - 1) if len(e.days) > 1 else ""}</span></th>'
-        for e in exps) + '<th>Last update</th>'
+        for e in exps) + '<th>Last update</th><th>Expected by</th>'
 
     body, n_cells, n_done, n_missing = [], 0, 0, 0
     for row in rows:
@@ -245,7 +246,8 @@ def render(known_verdicts=None, theme: str | None = None, public: bool = False) 
         last_txt = (dt.datetime.fromisoformat(last_row).strftime("%d %b %Y %H:%M") + " UTC"
                     if last_row else "-")
         body.append(f'<tr><td class="inst">{_e(row[0])}</td>{"".join(cells)}'
-                    f'<td class="last">{_e(last_txt)}</td></tr>')
+                    f'<td class="last">{_e(last_txt)}</td>'
+                    f'<td class="due">{_e(R.EXPECTED_BY.get(row[0], ""))}</td></tr>')
 
     pend_list = "".join(
         f"<li><code>{_e(f)}</code>: {_e(STATE_TEXT['rejected'] if v == 'REJECTED' else STATE_TEXT['review'])}"
@@ -293,7 +295,8 @@ for the files, versions and the instrument {"status" if public else "notes"} fro
 <p class="sub" style="margin-top:8px">"Missing" means the campaign log lists the instrument as running
 but no file has been archived yet. "Not running" comes from the same log or from the team's report.
 {FLAG} marks data gaps or instrument problems reported by the team, see
-<a href="#notes">Instrument notes</a>. Only experiments are shown;
+<a href="#notes">Instrument notes</a>. "Expected by" is when the team plans to submit what is
+still missing, as agreed at the data meeting on 14 Dec 2026. Only experiments are shown;
 data from integration and calibration days are welcome but not required.</p>
 {_notes_section(rows)}
 <h2>Pending in Incoming-Upload</h2><ul class="files">{pend_list}</ul>

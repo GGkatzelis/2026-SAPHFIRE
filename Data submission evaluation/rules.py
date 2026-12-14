@@ -20,6 +20,10 @@ TOKENS_OPEN = True
 INSTRUMENTS: dict[str, tuple[str, set[str]]] = {
     "PTRMS":        ("H3O+ PTR-ToF-MS",                          {"FZJ", "UOW"}),
     "WALLE":        ("Br- WALL-E Orbitrap, gas + particle phase and volatility", {"FZJ", "IRCELYON"}),
+    # The instrument switched between the two phases; one file per phase (tokens proposed
+    # 14 Dec 2026, to be confirmed with the team). A plain WALLE file counts for both rows.
+    "WALLE-GAS":      ("Br- WALL-E Orbitrap, gas phase",      {"FZJ", "IRCELYON"}),
+    "WALLE-PARTICLE": ("Br- WALL-E Orbitrap, particle phase", {"FZJ", "IRCELYON"}),
     # AMS: chamber (bypass) time series only; the thermodenuder results go into a
     # separate thermogram file (decision 26 Oct 2026). AMSTD is the token in the PDF.
     "AMS":            ("Aerosol mass spectrometer, chamber (bypass) data", {"FZJ", "PATRAS"}),
@@ -67,7 +71,8 @@ STATUS_ROWS: list[tuple[str, str | None, tuple[str, ...]]] = [
     ("TOC",                       "TOC",                 ("TOC",)),
     ("PTR-ToF-MS",                "PTR-ToF-MS",          ("PTRMS",)),
     ("H3O+ CHARON",               "H3O+ CHARON",         ("H3OCHARON", "NH4CHARON")),
-    ("Br- WALL-E Orbitrap",       "Br- WALL-E Orbitrap", ("WALLE",)),
+    ("Br- WALL-E Orbitrap, particle phase", "Br- WALL-E Orbitrap", ("WALLE-PARTICLE", "WALLE")),  # token TBD
+    ("Br- WALL-E Orbitrap, gas phase",      "Br- WALL-E Orbitrap", ("WALLE-GAS", "WALLE")),       # token TBD
     ("Uronium Orbitrap",          "Uronium Orbitrap",    ("URONIUM",)),        # token TBD
     ("NO3- CIMS",                 "NO3- CIMS",           ("NO3CIMS",)),        # token TBD
     ("SMPS (aerosol container)",  "SMPS",                ("SMPS-AMS",)),
@@ -88,8 +93,9 @@ EXPECTED_BY: dict[str, str] = {
     "LIF (OH, HO2, RO2)":  "End of January 2027",
     "kOH":                 "End of January 2027",
     "H3O+ CHARON":         "End of January 2027",
-    "Br- WALL-E Orbitrap": "End of January 2027 for most (particle phase finished, gas phase "
-                           "in progress); thermograms later",
+    "Br- WALL-E Orbitrap, particle phase": "Processing finished, to be submitted by the end "
+                                           "of January 2027; thermograms later",
+    "Br- WALL-E Orbitrap, gas phase":      "End of January 2027 (processing in progress)",
     "Filter sampling":     "End of January 2027",
     "Uronium Orbitrap":    "To be agreed with the team, likely later in 2027",
     "NO3- CIMS":           "To be agreed with the team, likely later in 2027",
@@ -219,7 +225,7 @@ EMAIL_DOMAINS = {
 }
 
 # Instruments whose columns must be neutral chemical formulas (Rule 4, MS note).
-MS_FORMULA_INSTRUMENTS = {"PTRMS", "WALLE", "H3OCHARON", "NH4CHARON"}
+MS_FORMULA_INSTRUMENTS = {"PTRMS", "WALLE", "WALLE-GAS", "WALLE-PARTICLE", "H3OCHARON", "NH4CHARON"}
 
 # Reagent ion per MS instrument: (label, mass added to the neutral to give the detected
 # ion, in u). Used to check a mass written next to a formula, e.g. C6H6O1_m97.069.
@@ -229,6 +235,8 @@ REAGENT_IONS = {
     "H3OCHARON": ("H+",  1.00782503 - _E),
     "NH4CHARON": ("H+",  1.00782503 - _E),        # PDF typo token, also H3O+
     "WALLE":     ("Br-", 78.9183376 + _E),        # [M+79Br]-
+    "WALLE-GAS":      ("Br-", 78.9183376 + _E),
+    "WALLE-PARTICLE": ("Br-", 78.9183376 + _E),
 }
 MONOISOTOPIC = {"C": 12.0, "H": 1.00782503, "O": 15.99491462, "N": 14.00307401,
                 "S": 31.97207117, "Cl": 34.96885268, "Br": 78.9183376, "F": 18.99840316,

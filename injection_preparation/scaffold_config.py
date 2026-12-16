@@ -115,30 +115,32 @@ FINGERPRINT = [
     _c("D", "", "acrylic acid", "Acrylic acid", "acrylic_acid", "C3H4O2", 1.15, 1.051, None, "liquid", "79-10-7",
        comment="mp 13 C; polymerizes (use inhibited stock)"),
     # --- gases (from cylinders, not prepared) ---  k_oh: MCM/IUPAC 298 K, ~1 atm
-    _c("gas", "", "Propene", "Propene", "propene", "C3H6", 2.9, None, None, "gas", "115-07-1", k_oh=2.63e-11),
-    _c("gas", "", "ethene", "Ethene", "ethene", "C2H4", 1.9, None, None, "gas", "74-85-1", k_oh=8.5e-12),
+    _c("gas", "", "Propene", "Propene", "propene", "C3H6", 2.9, None, None, "gas", "115-07-1", k_oh=2.9e-11),
+    _c("gas", "", "ethene", "Ethene", "ethene", "C2H4", 1.9, None, None, "gas", "74-85-1", k_oh=8.3e-12),
     _c("gas", "", "acetylene", "acetylene", "acetylene", "C2H2", 1.3, None, None, "gas", "74-86-2", k_oh=7.8e-13),
 ]
 
-# OH rate constants (cm^3 molec^-1 s^-1, 298 K) from R. Wegener's reactivity
+# OH rate constants (cm^3 molec^-1 s^-1, 298 K). Updated 15 Dec 2026 to the literature values in
+# data_analysis/rate_constants.csv (IUPAC first; sources and links there). Not measured, so still the
+# earlier estimate: furfuryl_alcohol, hmf. Not checked: acetylene. Before the update: values from R. Wegener's reactivity
 # calc (out/*.txt). Eucalyptol from literature 1,8-cineole. Acetonitrile uses the
 # literature value (Robert's 3.0e-11 appears to be a typo; true ~2.2e-14).
 K_OH = {
-    "guaiacol": 2.980e-11, "o_cresol": 4.113e-11, "catechol": 2.322e-11,
-    "creosol": 3.975e-11, "phenol": 2.800e-12, "eucalyptol": 1.110e-11,
-    "furfural": 3.742e-11, "methylfurfural": 5.183e-11, "furfuryl_alcohol": 1.040e-10,
-    "furanone": 5.658e-11, "furan": 4.900e-11, "hmf": 5.343e-11,
-    "methylfuran": 7.310e-11, "dimethylfuran": 1.299e-10,
-    "a_pinene": 5.253e-11, "benzene": 1.216e-12, "toluene": 5.633e-12,
-    "isoprene": 9.994e-11, "ethylbenzene": 7.000e-12, "m_xylene": 2.300e-11,
-    "o_xylene": 1.400e-11, "caryophyllene": 1.970e-10,
-    "methanol": 9.112e-13, "acetaldehyde": 1.496e-11, "acrolein": 2.000e-11,
-    "methyl_acetate": 3.475e-13, "hydroxyacetone": 2.694e-12, "butanedione": 2.040e-13,
-    "acetone": 1.752e-13, "mvk": 2.014e-11, "macr": 2.863e-11,
-    "crotonaldehyde": 1.340e-10, "methylglyoxal": 1.500e-11,
-    "methyl_methacrylate": 1.834e-11, "acetonitrile": 2.200e-14, "mek": 1.109e-12,
-    "acetic_acid": 6.220e-13, "formic_acid": 5.120e-13, "acrylic_acid": 9.725e-12,
-    "propene": 2.630e-11, "ethene": 8.500e-12, "acetylene": 7.800e-13,
+    "guaiacol": 5.400e-11, "o_cresol": 4.100e-11, "catechol": 1.000e-10,
+    "creosol": 7.510e-11, "phenol": 2.800e-11, "eucalyptol": 1.040e-11,
+    "furfural": 3.510e-11, "methylfurfural": 5.100e-11, "furfuryl_alcohol": 1.040e-10,
+    "furanone": 4.900e-11, "furan": 3.840e-11, "hmf": 5.343e-11,
+    "methylfuran": 7.100e-11, "dimethylfuran": 1.100e-10,
+    "a_pinene": 5.300e-11, "benzene": 1.200e-12, "toluene": 5.600e-12,
+    "isoprene": 1.000e-10, "ethylbenzene": 7.000e-12, "m_xylene": 2.310e-11,
+    "o_xylene": 1.360e-11, "caryophyllene": 2.000e-10,
+    "methanol": 9.000e-13, "acetaldehyde": 1.500e-11, "acrolein": 2.170e-11,
+    "methyl_acetate": 3.460e-13, "hydroxyacetone": 5.900e-12, "butanedione": 2.300e-13,
+    "acetone": 1.800e-13, "mvk": 2.000e-11, "macr": 2.900e-11,
+    "crotonaldehyde": 3.600e-11, "methylglyoxal": 1.300e-11,
+    "methyl_methacrylate": 4.070e-11, "acetonitrile": 2.200e-14, "mek": 1.100e-12,
+    "acetic_acid": 6.900e-13, "formic_acid": 4.500e-13, "acrylic_acid": 1.700e-11,
+    "propene": 2.900e-11, "ethene": 8.300e-12, "acetylene": 7.800e-13,
 }
 
 # Per-solution preparation settings: vial/batch volume (mL) and prep notes.

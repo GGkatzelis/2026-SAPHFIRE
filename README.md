@@ -41,10 +41,17 @@ Run it:
 ```
 
 ### [`data_analysis/`](data_analysis/) — analysis of the archived data
-First analysis: **PTR-ToF-MS vs injections**. Turns every logged injection into an
-expected mixing ratio and compares it with the increase the PTR measured before the
-roof opened (per formula, isomers summed), in an offline desktop window (PyQt6) with
-violin, scatter and time-series views.
+- **PTR-ToF-MS vs injections:** turns every logged injection into an expected mixing ratio
+  and compares it with the increase the PTR measured before the roof opened (per formula,
+  isomers summed), in an offline desktop window (PyQt6) with violin, scatter and time-series
+  views.
+- **Injection adjustment:** the expected step of each injection in OH reactivity and organic
+  carbon against the measured step (LP-LIF kOH, TOC), and the bottle gases and HONO bubbler
+  against the trace-gas instruments.
+- **OH from tracer decays:** OH from the decay of the injected compounds in the PTR signal,
+  as a mean over the tracers with its uncertainty, compared with LIF OH.
+- **Rate constants:** `rate_constants.csv`, the OH, O3 and NO3 rate constants of every
+  injected compound with sources; the planner uses the same OH values.
 
 Run it:
 ```

@@ -52,12 +52,15 @@ def _dots(ax, x, y, colour, label, size=38, z=3):
 
 
 def pct_by_formula(ax, cmp: pd.DataFrame, kind: str = "Violin", sort: str = "Median",
-                   highlight: str | None = None) -> list[dict]:
-    """Distribution of the % difference per formula: one row each, every experiment a point."""
+                   highlight: str | None = None, order: list[str] | None = None) -> list[dict]:
+    """Distribution of the % difference per formula: one row each, every experiment a point.
+    ``order`` fixes the rows (bottom to top), so two panels can be compared row by row."""
     d = cmp.dropna(subset=["pct_difference"]).copy()
     summ = formula_summary(d)
     summ = summ.sort_values("pct_median" if sort == "Median" else "formula",
                             ascending=sort != "Median").reset_index(drop=True)
+    if order is not None:
+        summ = summ.set_index("formula").reindex([f for f in order if f in set(summ.formula)]).reset_index()
     row = {f: i for i, f in enumerate(summ.formula)}           # row 0 at the bottom
     n = len(row)
     d["row"] = d.formula.map(row)

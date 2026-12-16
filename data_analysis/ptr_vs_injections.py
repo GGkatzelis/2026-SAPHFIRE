@@ -90,9 +90,12 @@ def archive_dir() -> Path:
 @lru_cache(maxsize=None)
 def load_ptr(day: str) -> pd.DataFrame | None:
     """PTR mixing ratios (ppbv) of one day, columns keyed by ``canon(formula)``; None if no file."""
-    arch = archive_dir()
     name = f"{day}.PTRMS.FZJ.csv"
-    hits = list(arch.glob(f"*/{name}")) + list(arch.glob(f"Non-experiment days/*/{name}"))
+    if os.environ.get("SAPHFIRE_PTR_DIR"):               # another set of PTR files, e.g. a new submission
+        hits = list(Path(os.environ["SAPHFIRE_PTR_DIR"]).glob(name))
+    else:
+        arch = archive_dir()
+        hits = list(arch.glob(f"*/{name}")) + list(arch.glob(f"Non-experiment days/*/{name}"))
     if not hits:
         return None
     d = pd.read_csv(hits[0], comment="#", parse_dates=["time_utc"]).set_index("time_utc").sort_index()

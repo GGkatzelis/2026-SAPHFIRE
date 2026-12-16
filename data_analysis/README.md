@@ -1,7 +1,14 @@
 # Data analysis
 
-Analysis of the SAPHFIRE 2026 data in the sciebo archive. First analysis: do the
-instruments see what was injected?
+Analysis of the SAPHFIRE 2026 data in the sciebo archive. Three analyses:
+
+1. **PTR-ToF-MS vs injections:** do the instruments see what was injected?
+2. **Injection adjustment:** what went into the chamber, judged by OH reactivity, TOC and the
+   trace-gas instruments.
+3. **OH from tracer decays:** OH from the decay of the injected compounds, compared with LIF.
+
+All three read the archived files and write tables to `output/` and figures to
+`output/figures/` (both git-ignored).
 
 ## PTR-ToF-MS vs injections
 
@@ -62,10 +69,54 @@ up/down zooms vertically, left-drag pans, double-click resets, right-click opens
 zoom / log scale menu. Hovering a point shows its values; clicking a point opens its
 time series. "Save image" writes PNG, SVG or PDF.
 
+## Injection adjustment
+
+```
+python injection_adjustment.py            # tables in the terminal, CSVs in output/
+python injection_adjustment_figures.py    # figures 1 to 8 in output/figures/
+```
+
+For every injection into the dark chamber, the logged amount gives an expected step in OH
+reactivity (ppbv x k_OH) and in organic carbon (ppbv x carbon atoms). The measured step is the
+plateau before the next injection minus the plateau before this one, from LP-LIF kOH and TOC.
+Measured / expected is the factor that brings the logged amount to the measurement. CO, NO and
+NO2 from the bottles and the HONO bubbler are checked against MIRO, CLD and ICAD.
+
+## Rate constants
+
+`rate_constants.csv` holds the 298 K rate constants of every injected compound with OH, O3 and
+NO3, with uncertainty, source and link (literature check of 15 December 2026: IUPAC datasheets
+first, then Calvert et al. 2015 through the McGillen et al. database, then single studies). The
+planner in `../injection_preparation` carries the same OH values since that date; the column
+`k_oh_planner` keeps what the planner had before.
+
+## OH from tracer decays
+
+```
+python oh_from_decays.py            # tables in the terminal, CSVs in output/
+python oh_from_decays_figures.py    # figures oh_from_decays_*.png
+```
+
+A compound lost only to OH and dilution gives OH from its relative decay, so the PTR signal
+needs no calibration, only k_OH.
+
+- **Tracers:** toluene, C8 aromatics, propene, furan, isoprene, monoterpenes and
+  2,5-dimethylfuran; benzene with a low weight. Isomers on one mass are treated as the
+  injected mixture.
+- **Corrections:** dilution from the chamber flow or from acetonitrile as reference (it does not
+  react), and the O3 reaction with the measured O3. NO3 is not measured; an upper limit from
+  the steady state is reported as a one-sided term.
+- **Rules:** a tracer is followed down to 25 % of its start signal, and only on a day it was
+  injected before the roof opened.
+- **Output:** `oh_from_decays_average.csv` is the mean of the tracers per time, weighted by
+  1 / variance, with the uncertainty split into signal scatter, rate constant, O3 correction,
+  dilution and the disagreement between tracers. `oh_from_decays_tracers.csv` has every tracer;
+  `oh_from_decays.csv` compares each tracer and method with LIF OH over whole periods.
+
 ### Data and privacy
 
 The repository is public. `logged_injections.csv` (from the logbook) and `output/` are
-git-ignored; on a new PC copy the CSV into this folder. The PTR files are read from the
+git-ignored; on a new PC copy the CSV into this folder. The archived files are read from the
 sciebo archive, found through `../Data submission evaluation/settings.py` (which needs
 `settings_local.py`) or the environment variable `SAPHFIRE_ARCHIVE`.
 

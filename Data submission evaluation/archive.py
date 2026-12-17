@@ -88,11 +88,11 @@ def read_log() -> list[dict]:
 
 
 def latest_versions() -> dict[str, dict]:
-    """file name -> its most recent log row."""
+    """file name -> its most recent log row; files withdrawn from the archive are left out."""
     out = {}
     for row in read_log():
         out[row["file"]] = row
-    return out
+    return {f: r for f, r in out.items() if r["verdict"] != "WITHDRAWN"}
 
 
 def _append_log(row: dict) -> None:
@@ -151,6 +151,32 @@ def rebuild_harmonised(log=print) -> int:
         _write_atomic(harmonised_path(name), harmonised_text(orig, prov))
         n += 1
     log(f"  rebuilt {n} harmonised file(s)")
+    return n
+
+
+def withdraw(match: str, dry_run: bool = False, log=print) -> int:
+    """Take every archived file whose name contains ``match`` out of the archive: the
+    harmonised CSV and the original (with its superseded versions) move to the local
+    state/withdrawn/ folder, nothing is deleted, and the log gets a WITHDRAWN row."""
+    dest = S.STATE_DIR / "withdrawn"
+    n = 0
+    for name, row in latest_versions().items():
+        if match not in name or name.startswith("Metadata."):
+            continue
+        orig, harm = original_path(name), harmonised_path(name)
+        old = sorted((orig.parent / "_superseded").glob(Path(name).stem + ".v*")) \
+            if (orig.parent / "_superseded").is_dir() else []
+        log(f"  {'would withdraw' if dry_run else 'withdrew'}  {name}")
+        n += 1
+        if dry_run:
+            continue
+        for p in [harm, orig, *old]:
+            if p.exists():
+                target = dest / p.relative_to(S.ARCHIVE)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(p), str(target))
+        _append_log({**row, "archived_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+                     "verdict": "WITHDRAWN", "how": "manual", "harmonised": "", "superseded_as": ""})
     return n
 
 

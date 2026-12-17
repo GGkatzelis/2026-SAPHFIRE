@@ -4,7 +4,7 @@ For every day of the campaign calendar (``campaign.py``), the day folder
 ``Z:\\IEK8-SAPHIR\\data\\YYYY\\MM\\DD`` is listed once and each .nc file is:
 
 * copied unmodified (native name) if its product is in
-  ``settings.SAPHIR_IMPORT_PRODUCTS`` (chamber state, meteo, LIF, kOH);
+  ``settings.SAPHIR_IMPORT_PRODUCTS`` (chamber state, LIF, kOH, trace gases);
 * merged with the other photolysis-frequency files of that day into ONE
   submission-format CSV, YYYY-MM-DD.JVALUES.FZJ.csv (``jvalues.py``);
 * skipped if listed in ``settings.SAPHIR_IGNORED_PRODUCTS``;

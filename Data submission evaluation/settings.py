@@ -51,7 +51,6 @@ SAPHIR_Z = Path(r"Z:\IEK8-SAPHIR\data")
 # Copied into Incoming unmodified, with native names, whenever new or updated on Z:.
 SAPHIR_IMPORT_PRODUCTS = (
     "SAPHIR.collected.all_param",   # chamber state: flows, dilution, roof, T, p, RH
-    "ASS_METEO.all_param",          # meteorology
     "SAPHIR.LIF.ROx",               # LIF: OH, HO2, RO2, ROx
     "SAPHIR.LP_LIF.kOH",            # OH reactivity
     # trace gases (first seen on Z: Nov 2026)
@@ -69,7 +68,9 @@ JVALUE_PREFIXES = ("SAPHIR.SR.j", "AMBIENT.SR.j")
 JVALUES_TOKEN = ("JVALUES", "FZJ")
 # Products on Z: deliberately not imported (chamber engineering, PLUS reactor, raw sps).
 # Anything neither imported nor listed here is reported as "new on Z:".
-SAPHIR_IGNORED_PRODUCTS = ("SAPHIR.air.all_param", "SAPHIR.usa.all_param",
+# ASS_METEO (weather tower) was dropped on 17 Dec 2026: it is measured at another site and
+# only a last resort; chamber T, p and RH are in SAPHIR.collected.all_param.
+SAPHIR_IGNORED_PRODUCTS = ("ASS_METEO.all_param", "SAPHIR.air.all_param", "SAPHIR.usa.all_param",
                            "SAPHIR.sps.all_param.10sec", "SAPHIR.sps.all_param.60sec",
                            "PLUS.sps.all_param.10sec")
 SAPHIR_IMPORT_EVERY_MIN = 60    # the watcher re-checks Z: this often

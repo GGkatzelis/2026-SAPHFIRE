@@ -143,7 +143,7 @@ class ZWatch:
                 self._mail("[SAPHFIRE upload] Z: drive not reachable - connect the VPN",
                            f"<p>The upload watcher has not reached <code>{S.SAPHIR_Z}</code> since "
                            f"{time.strftime('%d %b %H:%M', time.localtime(self.offline_since))}. "
-                           "SAPHIR data (chamber, meteo, LIF, kOH, J-values) are not imported "
+                           "SAPHIR data (chamber, LIF, kOH, J-values) are not imported "
                            "until the VPN is connected; the watcher picks it up by itself "
                            f"within {S.SAPHIR_RETRY_MIN} min.</p>")
                 self.reminded = True

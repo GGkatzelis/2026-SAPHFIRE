@@ -56,7 +56,6 @@ INSTITUTIONS = {"FZJ", "UOW", "PATRAS", "IRCELYON"}
 # listed in an extra row automatically.
 STATUS_ROWS: list[tuple[str, str | None, tuple[str, ...]]] = [
     ("SAPHIR chamber data",       None,                  ("SAPHIR.collected.all_param",)),
-    ("Meteorology",               None,                  ("ASS_METEO.all_param",)),
     ("J-values",                  "J-values",            ("JVALUES",)),
     ("LIF (OH, HO2, RO2)",        "LIF",                 ("SAPHIR.LIF.ROx", "LIF")),
     ("kOH",                       "kOH",                 ("SAPHIR.LP_LIF.kOH", "OHREACTIVITY")),
@@ -117,12 +116,6 @@ INSTRUMENT_NOTES: dict[str, list[tuple[dt.date | None, dt.date | None, str, str]
          "Dark experiment: the roof stayed closed all day, so no J-values are needed."),
         (_D(2026, 7, 7), _D(2026, 7, 7), "not needed",
          "Dark experiment: the roof stayed closed all day, so no J-values are needed."),
-    ],
-    "ASS_METEO.all_param": [    # provisional, until the SAPHIR team answers (asked 14 Dec 2026);
-        # the files of 5 and 6 July are not on Z:, and 6 July (sunlit) stays "Missing"
-        (_D(2026, 7, 5), _D(2026, 7, 5), "not needed",
-         "Dark experiment: the roof stayed closed all day. The file does not exist in the "
-         "SAPHIR data system; we are checking whether it can be recovered."),
     ],
     "TOC": [        # reported at the first data meeting, 14 Dec 2026
         (_D(2026, 6, 30), _D(2026, 7, 1), "not running", "The instrument was not running: no data."),

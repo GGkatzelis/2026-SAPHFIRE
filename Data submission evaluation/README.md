@@ -45,7 +45,7 @@ creates no new version.
 | `rules.py` | Every rule from the PDF: tokens, units, filename pattern, metadata keys. Edit here to add a token. Also the per-instrument exceptions: accepted warnings (`ACKNOWLEDGED_WARNINGS`), team notes for the public page (`INSTRUMENT_NOTES`), period files (`PERIOD_FILES`), token aliases and integration-time changes (`INTEGRATION_TIME_HISTORY`). |
 | `settings.py` | Paths on this PC (sciebo Incoming/Archive, Z: SAPHIR data), email recipient, polling interval. |
 | `campaign.py` | Reads the experiment calendar and per-day instrument status from `SAPHFIRE 2026 - Experiments and Instrument Status.xlsx` (repo root). `python campaign.py` prints the matrix. |
-| `import_saphir.py` | For every campaign day on `Z:\IEK8-SAPHIR\data\YYYY\MM\DD`: copies `SAPHIR.collected`, `ASS_METEO`, `SAPHIR.LIF.ROx` and `SAPHIR.LP_LIF.kOH` unmodified into Incoming, merges the 40 photolysis-frequency files into one `YYYY-MM-DD.JVALUES.FZJ.csv`, re-copies/rebuilds whatever changed on Z:, and reports products it does not know yet. `--inventory` prints what exists per day. |
+| `import_saphir.py` | For every campaign day on `Z:\IEK8-SAPHIR\data\YYYY\MM\DD`: copies `SAPHIR.collected`, `SAPHIR.LIF.ROx`, `SAPHIR.LP_LIF.kOH` and the trace-gas files unmodified into Incoming, merges the 40 photolysis-frequency files into one `YYYY-MM-DD.JVALUES.FZJ.csv`, re-copies/rebuilds whatever changed on Z:, and reports products it does not know yet. `--inventory` prints what exists per day. |
 | `jvalues.py` | The J-value merge (chamber `_SAPHIR` and outside `_AMBIENT` columns, values unchanged, metadata file generated). |
 | `validator.py` | Checks one file (CSV, HDF5, SAPHIR NetCDF, metadata) and returns PASS/INFO/WARN/FAIL per rule. |
 | `report.py` | Turns results into one HTML page (email body + attachment). |
@@ -86,6 +86,11 @@ Policy decisions beyond the PDF (2026-10-03):
   token is `H3OCHARON` (the PDF's `NH4CHARON` is a typo, still accepted).
 - Native SAPHIR files keep their names. Blank units, `%`, `C` and zeros in them
   are accepted as is; `name@STDEV` / `@NO_OF_POINTS` companions are not checked.
+- (2026-12-17) Meteorology (`ASS_METEO`, the weather tower) is no longer part of the
+  archive or the status page: it is measured at another site and is only a last resort;
+  temperature, pressure and humidity in the chamber are in `SAPHIR.collected.all_param`.
+  The 17 archived files were withdrawn with `archive.withdraw()` (moved to the local
+  `state/withdrawn/`, log rows `WITHDRAWN`), and the product is ignored on Z:.
 - (2026-10-14) HDF5 2-D arrays stored as (bins, time) instead of (time, bins) are
   accepted (INFO) when the orientation is unambiguous and transposed in the archive
   copy. CSV rows of only commas (Excel's empty trailing rows) are skipped (INFO).
